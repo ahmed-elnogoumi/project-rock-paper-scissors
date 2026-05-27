@@ -3,8 +3,9 @@ const paperBtn = document.getElementById("paperBtn");
 const scissorsBtn = document.getElementById("scissorsBtn");
 
 const resultBoard = document.getElementById("resultBoard");
+resultBoard.innerText = "Welcome to Rock, Paper, Scissors. Please click on an option to get started!";
 
-
+let humanScore = 0, computerScore = 0;
 
 let getComputerChoice = () => {
     // This will output a number from 0 - 2
@@ -20,60 +21,78 @@ let getComputerChoice = () => {
     }
 }
 
-let getHumanChoice = () => {
-    let humanChoice = prompt("Enter `rock`, `paper` or `scissors`.").toLowerCase();
+// let getHumanChoice = () => {
+//     let humanChoice = prompt("Enter `rock`, `paper` or `scissors`.").toLowerCase();
 
-    switch (humanChoice) {
-        case "rock":
-            return "rock";
-        case "paper":
-            return "paper";
-        case "scissors":
-            return "scissors";
-    }
+//     switch (humanChoice) {
+//         case "rock":
+//             return "rock";
+//         case "paper":
+//             return "paper";
+//         case "scissors":
+//             return "scissors";
+//     }
+// }
+
+function checkScore() {
+    if (humanScore === 5) {
+        resultBoard.innerText = "You win!";
+        humanScore = 0;
+        computerScore = 0;
+    } else if (computerScore === 5) {
+        resultBoard.innerText = "You lose!"
+    } 
 }
 
-
 let playGame = () => {
-    let humanScore = 0, computerScore = 0;
-    
-    
     let playRound = (humanChoice, computerChoice) => {
         if (humanChoice === "rock" && computerChoice === "rock") {
-            resultBoard.innerText = "Tie";
+            resultBoard.innerText = `Tie!\nHuman score: ${humanScore}\n Computer score: ${computerScore}`;
         } else if (humanChoice === "rock" && computerChoice === "paper") {
-            resultBoard.innerText = "You lose! Paper beats rock!";
             ++computerScore;
+            resultBoard.innerText = `You lose! Paper beats rock!\nHuman score: ${humanScore}\n Computer score: ${computerScore}`;
         } else if (humanChoice === "rock" && computerChoice === "scissors") {
-            resultBoard.innerText = "You win! Rock beats scissors!";
             ++humanScore;
+            resultBoard.innerText = `You win! Rock beats scissors!\nHuman score: ${humanScore}\n Computer score: ${computerScore}`;
         } else if (humanChoice === "paper" && computerChoice === "rock") {
-            resultBoard.innerText = "You win! Paper beats rock!";
             ++humanScore;
+            resultBoard.innerText = `You win! Paper beats rock!\nHuman score: ${humanScore}\n Computer score: ${computerScore}`;
         } else if (humanChoice === "paper" && computerChoice === "paper") {
-            resultBoard.innerText = "Tie!";
+            resultBoard.innerText = `Tie!\nHuman score: ${humanScore}\n Computer score: ${computerScore}`;
         } else if (humanChoice === "paper" && computerChoice === "scissors") {
-            resultBoard.innerText = "You lose! Scissors beat paper!";
-            ++computerScore;    
-        } else if (humanChoice === "scissors" && computerChoice === "rock") {
-            resultBoard.innerText = "You lose! Rock beats scissors";
             ++computerScore;
+            resultBoard.innerText = `You lose! Scissors beat paper!\nHuman score: ${humanScore}\n Computer score: ${computerScore}`;
+        } else if (humanChoice === "scissors" && computerChoice === "rock") {
+            ++computerScore;
+            resultBoard.innerText = `You lose! Rock beats scissors\nHuman score: ${humanScore}\n Computer score: ${computerScore}`;
         } else if (humanChoice === "scissors" && computerChoice === "paper") {
-            resultBoard.innerText = "You win! Scissors beat paper!";
             ++humanScore;
+            resultBoard.innerText = `You win! Scissors beat paper!\nHuman score: ${humanScore}\n Computer score: ${computerScore}`;
         } else if (humanChoice === "scissors" && computerChoice === "scissors") {
-            resultBoard.innerText = "Tie!";
+            resultBoard.innerText = `Tie!\nHuman score: ${humanScore}\n Computer score: ${computerScore}`;
         }
     }
 
     rockBtn.addEventListener("click", (event) => {
-        playRound("rock", getComputerChoice());
+        if (humanScore === 5 || computerScore === 5) {
+            checkScore();
+        } else {
+            playRound("rock", getComputerChoice());
+        }
     })
     paperBtn.addEventListener("click", (event) => {
-        playRound("paper", getComputerChoice());
+        if (humanScore === 5 || computerScore === 5) {
+            checkScore();
+        } else {
+            playRound("paper", getComputerChoice());
+        }
     })
     scissorsBtn.addEventListener("click", (event) => {
-        playRound("scissors", getComputerChoice());
+        if (humanScore === 5 || computerScore === 5) {
+            checkScore();
+        } else {
+            playRound("scissors", getComputerChoice());
+        }
     })
 
     // for (let i = 0; i < 5; ++i){
